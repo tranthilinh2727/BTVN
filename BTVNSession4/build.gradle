@@ -1,0 +1,42 @@
+plugins {
+    id 'java'
+    id 'war'
+}
+
+group = 'com.data'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    springVersion = '5.3.32'  // bạn có thể đổi sang 6.x nếu Tomcat & JDK hỗ trợ
+    junitVersion = '5.10.2'
+}
+
+dependencies {
+    // --- Spring Framework ---
+    implementation "org.springframework:spring-core:${springVersion}"
+    implementation "org.springframework:spring-web:${springVersion}"
+    implementation "org.springframework:spring-webmvc:${springVersion}"
+    implementation "org.springframework:spring-tx:${springVersion}"
+    implementation "org.springframework:spring-orm:${springVersion}"
+    implementation "org.springframework:spring-context:${springVersion}"
+    implementation "org.springframework:spring-context-support:${springVersion}"
+
+    // --- JSP & JSTL ---
+    implementation "javax.servlet:jstl:1.2"
+    providedCompile "javax.servlet:javax.servlet-api:4.0.1"
+
+    // --- MySQL JDBC driver ---
+    implementation "mysql:mysql-connector-java:8.0.28"
+
+    // --- JUnit 5 cho test ---
+    testImplementation "org.junit.jupiter:junit-jupiter-api:${junitVersion}"
+    testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine:${junitVersion}"
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
